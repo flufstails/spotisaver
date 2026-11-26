@@ -1,0 +1,23 @@
+[package]
+name = "spotisaver"
+version = "0.1.0"
+edition = "2024"
+authors = ["flufstails"]
+description = "CLI downloader for spotisaver.net"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+regex = "1"
+reqwest = { version = "0.12", features = ["json", "cookies", "gzip", "brotli", "deflate", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "fs", "io-util", "time", "sync"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
